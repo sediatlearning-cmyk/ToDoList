@@ -1,12 +1,12 @@
 package com.fr.fms.todolist.models;
 
-
 import java.util.Date;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -23,5 +23,8 @@ public class Task {
     private String name;
     private Date date;
     private String description;
+
+    @ManyToOne
+    private User user; // plusieurs tâches sont liés à une seul user (relation ManyToOne)
 
 }
