@@ -1,0 +1,38 @@
+package com.fr.fms.todolist.controllers;
+
+import org.springframework.data.domain.Page;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.fr.fms.todolist.models.Task;
+import com.fr.fms.todolist.services.ITaskService;
+
+@Controller
+public class TaskController {
+
+    private final ITaskService taskService;
+
+    public TaskController(ITaskService taskService) {
+        this.taskService = taskService;
+    }
+
+    /*
+     * Displaying all user tasks with pagination
+     * @RequestParam page
+     * @RequestParam keyword
+     * 
+     * @Return tasks view
+     */
+    @GetMapping("/index")
+    public String displayAllTasks(Model model,
+            @RequestParam(name = "page", defaultValue = "0") int page,
+            @RequestParam(name = "keyword", defaultValue = "") String keyword) {
+        Page<Task> tasks = taskService.searchTasks(keyword, page, 5);
+        model.addAttribute("listTask", tasks);
+        model.addAttribute("keyword", keyword);
+        return "tasks";
+    }
+
+}
