@@ -10,4 +10,6 @@ public interface ITaskService {
 
     Page<Task> searchTasks(String keyword, int page, int number);
 
+    void saveATask(Task task);
+
 }
