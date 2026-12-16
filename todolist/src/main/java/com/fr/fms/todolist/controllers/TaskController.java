@@ -4,10 +4,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.fr.fms.todolist.models.Task;
 import com.fr.fms.todolist.services.ITaskService;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 @Controller
 public class TaskController {
@@ -33,6 +37,12 @@ public class TaskController {
         model.addAttribute("listTask", tasks);
         model.addAttribute("keyword", keyword);
         return "tasks";
+    }
+
+   @PostMapping("/save")
+    public String saveATask(@ModelAttribute ("task") Task task) {
+        taskService.saveATask(task);
+        return "redirect:/index";
     }
 
 }
