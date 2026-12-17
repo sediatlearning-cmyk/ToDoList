@@ -12,4 +12,6 @@ public interface ITaskService {
 
     void saveATask(Task task);
 
+    void deleteATask(Long id);
+
 }
