@@ -11,7 +11,6 @@ import com.fr.fms.todolist.models.Task;
 import com.fr.fms.todolist.services.ITaskService;
 import org.springframework.web.bind.annotation.PostMapping;
 
-
 @Controller
 public class TaskController {
 
@@ -23,7 +22,9 @@ public class TaskController {
 
     /*
      * Displaying all user tasks with pagination
+     *
      * @RequestParam page
+     *
      * @RequestParam keyword
      * 
      * @Return tasks view
@@ -39,7 +40,7 @@ public class TaskController {
     }
 
     @PostMapping("/save")
-    public String saveATask(@ModelAttribute ("task") Task task) {
+    public String saveATask(@ModelAttribute("task") Task task) {
         taskService.saveATask(task);
         return "redirect:/index";
     }
