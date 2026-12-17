@@ -6,6 +6,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.fr.fms.todolist.dtos.TaskDTO;
 import com.fr.fms.todolist.models.Task;
@@ -49,6 +50,17 @@ public class TaskController {
     @PostMapping("/save")
     public String saveATask(@ModelAttribute("task") Task task) {
         taskService.saveATask(task);
+        return "redirect:/index";
+    }
+
+    @PostMapping("/delete")
+    public String deleteATask(@RequestParam("id") Long id,
+                              @RequestParam(name="page", defaultValue = "0") int page,
+                              @RequestParam(name = "keyword", defaultValue = "") String keyword,
+                              RedirectAttributes redirectAttributes) {
+        taskService.deleteATask(id);
+        redirectAttributes.addAttribute("page", page);
+        redirectAttributes.addAttribute("keyword", keyword);
         return "redirect:/index";
     }
 
