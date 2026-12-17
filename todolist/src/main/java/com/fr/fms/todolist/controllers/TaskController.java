@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.fr.fms.todolist.dtos.TaskDTO;
 import com.fr.fms.todolist.models.Task;
 import com.fr.fms.todolist.services.ITaskService;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -37,6 +38,12 @@ public class TaskController {
         model.addAttribute("listTask", tasks);
         model.addAttribute("keyword", keyword);
         return "tasks";
+    }
+
+    @GetMapping("/add")
+    public String displayPageTask(Model model) {
+        model.addAttribute("taskForm", new TaskDTO());
+        return "add";
     }
 
     @PostMapping("/save")
