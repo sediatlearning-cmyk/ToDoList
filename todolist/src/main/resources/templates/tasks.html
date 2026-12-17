@@ -48,12 +48,7 @@
                                     </form>
                                 </td>
                                 <td>
-                                    <form th:action="@{/edit}" method="post">
-                                        <input type="hidden" name="id" th:value="${task.taskId}">
-                                        <input type="hidden" name="page" th:value="${listTask.number}">
-                                        <input type="hidden" name="keyword" th:value="${keyword}">
-                                        <button type="submit" class="btn btn-primary">Modifier</button>
-                                    </form>
+                                    <a class="btn btn-primary" th:href="@{/edit/{id}(id=${task.taskId})}">Modifier</a>
                                 </td>
                             </tr>
                         </tbody>
