@@ -20,4 +20,9 @@ public class TaskServiceImpl implements ITaskService {
         return taskRepository.findByNameContains(keyword, PageRequest.of(page, size));
     }
 
+    @Override
+    public void saveATask(Task task) {
+        taskRepository.save(task);
+    }
+
 }
