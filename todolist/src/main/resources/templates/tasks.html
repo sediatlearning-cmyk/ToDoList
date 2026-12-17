@@ -36,7 +36,7 @@
                             <tr th:each="task : ${listTask.content}">
                                 <td th:text="${task.taskId}"></td>
                                 <td th:text="${task.name}"></td>
-                                <td th:text="${task.date}"></td>
+                                <td th:text="${#dates.format(task.date, 'dd/MM/yyyy HH:mm')}"></td>
                                 <td th:text="${task.description}"></td>
 
                                 <td>
