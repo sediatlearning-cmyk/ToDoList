@@ -14,16 +14,16 @@
           th:object="${taskForm}" 
           method="post">
         <div class="mb-3">
-            <label for="taskName" class="form-label">
+            <label for="name" class="form-label">
                 Nom de la tâche
             </label>
-            <input type="text" id="taskName" class="form-control" th:field="*{taskName}">
+            <input type="text" id="name" class="form-control" th:field="*{name}">
         </div>
          <div class="mb-3">
             <label for="date" class="form-label">
                 Date
             </label>
-            <input type="text" id="description" class="form-control" th:field="*{description}">
+            <input type="text" id="date" class="form-control" th:field="*{date}">
         </div>
          <div class="mb-3">
             <label for="description" class="form-label">
