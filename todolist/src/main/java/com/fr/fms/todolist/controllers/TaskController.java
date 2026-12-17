@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.fr.fms.todolist.models.Task;
 import com.fr.fms.todolist.services.ITaskService;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+
 
 @Controller
 public class TaskController {
