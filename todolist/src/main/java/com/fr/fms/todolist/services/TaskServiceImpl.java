@@ -25,4 +25,8 @@ public class TaskServiceImpl implements ITaskService {
         taskRepository.save(task);
     }
 
+    @Override
+    public void deleteATask(Long id) {
+       taskRepository.deleteById(id);
+    }
 }
