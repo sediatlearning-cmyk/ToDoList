@@ -5,7 +5,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.fr.fms.todolist.dtos.TaskDTO;
@@ -64,4 +67,11 @@ public class TaskController {
         return "redirect:/index";
     }
 
+    @GetMapping("/edit/{id}")
+    public String editPageTask(@PathVariable Long id, Model model) {
+        Task task = taskService.findTaskById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Tâche introuvable"));
+        model.addAttribute("taskForm", task);
+        return "edit";
+    }
 }
