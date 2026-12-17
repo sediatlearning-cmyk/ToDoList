@@ -47,6 +47,14 @@
                                         <button type="submit" class="btn btn-danger">Supprimer</button>
                                     </form>
                                 </td>
+                                <td>
+                                    <form th:action="@{/edit}" method="post">
+                                        <input type="hidden" name="id" th:value="${task.taskId}">
+                                        <input type="hidden" name="page" th:value="${listTask.number}">
+                                        <input type="hidden" name="keyword" th:value="${keyword}">
+                                        <button type="submit" class="btn btn-primary">Modifier</button>
+                                    </form>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
