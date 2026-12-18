@@ -44,18 +44,38 @@ public class TaskController {
         return "tasks";
     }
 
+    /*
+    * Display add page to add a new task in database
+
+    * @Return add.html page
+    */
     @GetMapping("/add")
     public String displayPageTask(Model model) {
         model.addAttribute("taskForm", new TaskDTO());
         return "add";
     }
 
+    /*
+    * The 'saveATask' method allows a task to be saved to the database. 
+    * @ModelAttribute task to save
+    *
+    * @Return redirection to index.html
+    */
     @PostMapping("/save")
     public String saveATask(@ModelAttribute("task") Task task) {
         taskService.saveATask(task);
         return "redirect:/index";
     }
 
+    /*
+    * DeleteATask method allows a task to be deleted into database
+    * @RequestParam task's id 
+    * @RequestParam retrieve the page number on which the selected task is located
+    * @RequestParam retrieve keyword if exist
+    * RedirectAttributes retains pagination and the search keyword after a task is deleted
+    * 
+    *  @Return Redirection to index page
+    */
     @PostMapping("/delete")
     public String deleteATask(@RequestParam("id") Long id,
                               @RequestParam(name="page", defaultValue = "0") int page,
